@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="theme-color" content="#1a2a8c">
+<meta name="description" content="MS Quran-Life | إِقْرَأْ — Free Islamic Android App with 15-Line Indo-Pak Quran, Tarjuma & Tafseer, Hadees, Masnoon Duain, Namaz Timings, Qibla Compass, Digital Tasbih & AI Ustad.">
+<title>MS Quran-Life | إِقْرَأْ — Official App Download</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-1: #eef3fc;
+    --bg-2: #e4ecf8;
+    --bg-3: #dce5f4;
+    --card-bg: linear-gradient(160deg, rgba(255,255,255,0.97) 0%, rgba(239,245,255,0.93) 50%, rgba(224,235,253,0.91) 85%, rgba(255,255,255,0.96) 100%);
+    --card-border: #ffffff;
+    --card-border-b: rgba(148,174,224,0.65);
+    --card-shadow: 0 10px 26px rgba(24,42,118,0.12), inset 0 2px 3px #ffffff, inset 0 -5px 10px rgba(132,166,232,0.22);
+    --primary: #1a2a8c;
+    --primary-2: #3b58db;
+    --gold: #b87e08;
+    --gold-bright: #facc15;
+    --text: #162038;
+    --muted: #556480;
+    --chip-bg: linear-gradient(180deg, #fef9c3 0%, #fde047 100%);
+    --chip-text: #162038;
+    --soft-box: #edf3fe;
+  }
+
+  body.night {
+    --bg-1: #0a1b42;
+    --bg-2: #07122b;
+    --bg-3: #040b1d;
+    --card-bg: linear-gradient(160deg, #1b3b8c 0%, #112662 45%, #0a1840 82%, #193c94 100%);
+    --card-border: rgba(147,197,253,0.48);
+    --card-border-b: rgba(96,165,250,0.55);
+    --card-shadow: 0 10px 26px rgba(2,8,28,0.55), inset 0 2px 3px rgba(255,255,255,0.34), inset 0 -5px 10px rgba(59,130,246,0.28);
+    --primary: #60a5fa;
+    --primary-2: #3b82f6;
+    --gold: #fde047;
+    --gold-bright: #fde047;
+    --text: #f1f6ff;
+    --muted: #b6c8e8;
+    --chip-bg: rgba(250,204,21,0.20);
+    --chip-text: #fde047;
+    --soft-box: rgba(9,23,58,0.72);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(ellipse at 86% 6%, rgba(147,197,253,0.38) 0%, transparent 45%),
+      radial-gradient(ellipse at 12% 32%, rgba(191,219,254,0.38) 0%, transparent 42%),
+      linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 52%, var(--bg-3) 100%);
+    min-height: 100vh;
+    line-height: 1.6;
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+
+  body.night {
+    background:
+      radial-gradient(ellipse at 86% 6%, rgba(59,130,246,0.26) 0%, transparent 46%),
+      radial-gradient(ellipse at 12% 38%, rgba(37,99,235,0.20) 0%, transparent 44%),
+      linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 52%, var(--bg-3) 100%);
+  }
+
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 16px 48px;
+  }
+
+  /* Sticky Crystal Header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    max-width: 780px;
+    margin: 0 auto 18px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-radius: 0 0 24px 24px;
+    background: var(--card-bg);
+    border: 1.5px solid var(--card-border);
+    border-top: none;
+    border-bottom-color: var(--card-border-b);
+    box-shadow: var(--card-shadow);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--text);
+  }
+
+  .brand .star {
+    width: 22px;
+    height: 22px;
+    fill: #facc15;
+    stroke: #eab308;
+    stroke-width: 1.5;
+    filter: drop-shadow(0 0 6px rgba(250,204,21,0.55));
+  }
+
+  .brand .ar {
+    font-family: 'Amiri', serif;
+    color: var(--primary);
+    font-size: 19px;
+    font-weight: 700;
+  }
+
+  .theme-btn {
+    background: var(--soft-box);
+    border: 1.5px solid var(--card-border);
+    color: var(--primary);
+    padding: 7px 13px;
+    border-radius: 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(24,42,118,0.10);
+    transition: transform 0.14s ease;
+  }
+  .theme-btn:active { transform: scale(0.94); }
+
+  /* Glass Card */
+  .glass-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--card-bg);
+    border: 1.5px solid var(--card-border);
+    border-bottom-color: var(--card-border-b);
+    border-radius: 24px;
+    padding: 22px 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--card-shadow);
+  }
+
+  .glass-card::before {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 12px;
+    right: 12px;
+    height: 60px;
+    border-radius: 18px 18px 50% 50% / 14px 14px 100% 100%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.68) 0%, rgba(255,255,255,0) 100%);
+    pointer-events: none;
+  }
+  body.night .glass-card::before {
+    background: linear-gradient(180deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 100%);
+  }
+
+  .glass-card > * { position: relative; z-index: 2; }
+
+  /* Bismillah */
+  .bismillah {
+    text-align: center;
+    padding: 14px 16px;
+  }
+  .bismillah-ar {
+    font-family: 'Amiri', serif;
+    font-size: clamp(22px, 5.8vw, 30px);
+    font-weight: 700;
+    color: var(--primary);
+    line-height: 1.45;
+  }
+  .bismillah-sub {
+    font-family: 'Noto Nastaliq Urdu', 'Amiri', serif;
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* Hero */
+  .hero {
+    text-align: center;
+    padding: 26px 20px 24px;
+  }
+  .app-icon-box {
+    width: 88px;
+    height: 88px;
+    margin: 0 auto 14px;
+    border-radius: 24px;
+    background: linear-gradient(155deg, #3b5be0 0%, #1a2c96 58%, #0f1b61 100%);
+    border: 2.5px solid #ffffff;
+    box-shadow: 0 12px 26px rgba(26,42,140,0.32), inset 0 3px 6px rgba(255,255,255,0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fde047;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 14px;
+    border-radius: 20px;
+    background: var(--chip-bg);
+    color: var(--chip-text);
+    border: 1px solid rgba(255,255,255,0.85);
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    font-size: clamp(24px, 6.2vw, 34px);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+  .hero h1 span {
+    font-family: 'Amiri', serif;
+    color: var(--gold);
+  }
+  .hero-desc {
+    max-width: 560px;
+    margin: 0 auto 18px;
+    font-size: 14.5px;
+    color: var(--muted);
+  }
+
+  .meta-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .meta-pill {
+    background: var(--soft-box);
+    border: 1px solid var(--card-border);
+    padding: 6px 12px;
+    border-radius: 13px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .btn-download {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 28px;
+    min-width: 240px;
+    border-radius: 18px;
+    text-decoration: none;
+    background: linear-gradient(180deg, #3b58db 0%, #1e34a8 48%, #13237a 100%);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    border: 1.5px solid rgba(191,219,254,0.85);
+    border-top-color: #ffffff;
+    box-shadow: 0 10px 24px rgba(26,42,140,0.34), inset 0 2px 3px rgba(255,255,255,0.55);
+    cursor: pointer;
+    transition: transform 0.14s ease, box-shadow 0.2s ease;
+  }
+  .btn-download:active { transform: scale(0.96); }
+
+  .btn-share {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 20px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, #fef08a 0%, #facc15 52%, #eab308 100%);
+    color: #162038;
+    font-size: 14.5px;
+    font-weight: 700;
+    border: 1.5px solid #ffffff;
+    box-shadow: 0 6px 16px rgba(234,179,8,0.28);
+    cursor: pointer;
+    transition: transform 0.14s ease;
+  }
+  .btn-share:active { transform: scale(0.96); }
+
+  .safe-note {
+    margin-top: 13px;
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  /* Section headings */
+  .sec-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .sec-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .sec-ur {
+    font-family: 'Amiri', 'Noto Nastaliq Urdu', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  /* Features Grid */
+  .feat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 11px;
+  }
+  @media (max-width: 540px) {
+    .feat-grid { grid-template-columns: 1fr; }
+  }
+  .feat-item {
+    background: var(--soft-box);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 13px 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .feat-ico {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    flex-shrink: 0;
+    background: linear-gradient(160deg, #3b5be0 0%, #1a2c96 100%);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(26,42,140,0.24);
+  }
+  body.night .feat-ico {
+    background: rgba(250,204,21,0.18);
+    color: #fde047;
+    border: 1px solid rgba(253,224,71,0.45);
+  }
+  .feat-item h3 {
+    font-size: 14.5px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .feat-item p {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* Install Steps */
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .step-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--soft-box);
+    border: 1px solid var(--card-border);
+    border-radius: 15px;
+    padding: 12px 14px;
+  }
+  .step-num {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: linear-gradient(160deg, #fef08a 0%, #eab308 100%);
+    color: #162038;
+    font-weight: 800;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 8px rgba(234,179,8,0.28);
+  }
+  .step-row strong {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 2px;
+  }
+  .step-row span {
+    font-size: 12.8px;
+    color: var(--muted);
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 14px 10px 6px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .footer-links button {
+    background: none;
+    border: none;
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 12.5px;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+
+  /* Modal (Privacy Policy / Toast) */
+  .modal-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(8,18,46,0.65);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+  }
+  .modal-bg.show { display: flex; }
+  .modal-box {
+    width: 100%;
+    max-width: 520px;
+    max-height: 82vh;
+    overflow-y: auto;
+    background: var(--card-bg);
+    border: 1.5px solid var(--card-border);
+    border-radius: 22px;
+    padding: 20px;
+    box-shadow: 0 18px 44px rgba(0,0,0,0.4);
+  }
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--card-border-b);
+  }
+  .modal-close {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--card-border-b);
+    background: var(--soft-box);
+    color: var(--text);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .modal-body p {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin-bottom: 10px;
+    line-height: 1.65;
+  }
+  .modal-body strong { color: var(--text); }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%) translateY(20px);
+    background: #162038;
+    color: #ffffff;
+    padding: 10px 18px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 300;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.3);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="star" viewBox="0 0 24 24"><polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"/></svg>
+    <span>MS Quran-Life</span>
+    <span class="ar">| إِقْرَأْ</span>
+  </div>
+  <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">🌙 Night</button>
+</header>
+
+<main class="wrap">
+
+  <!-- Bismillah Card -->
+  <section class="glass-card bismillah">
+    <div class="bismillah-ar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+    <div class="bismillah-sub">السلام علیکم ورحمة الله وبركاته</div>
+  </section>
+
+  <!-- Hero Download Card -->
+  <section class="glass-card hero">
+    <div class="app-icon-box" aria-hidden="true">
+      <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 4h7a4 4 0 0 1 3 1.4A4 4 0 0 1 15 4h7v15h-7a3 3 0 0 0-3 2 3 3 0 0 0-3-2H2z"/>
+        <path d="M12 5.4V21"/>
+        <path d="M6 8.5h3M6 12h3M15 8.5h3M15 12h3"/>
+      </svg>
+    </div>
+
+    <div class="hero-badge" id="verBadge">Official Android App • v1.0</div>
+    <h1>MS Quran-Life <span>| إِقْرَأْ</span></h1>
+    <p class="hero-desc">
+      Complete Islamic Companion — 15-Line Indo-Pak Quran, Tarjuma &amp; Tafseer, Ahadees, Masnoon Duain, Hanafi Namaz Timings, Qibla Finder, Digital Tasbih &amp; AI Ustad ek hi app mein.
+    </p>
+
+    <div class="meta-pills">
+      <span class="meta-pill" id="pillVer">Version: v1.0</span>
+      <span class="meta-pill" id="pillSize">Size: ~15 MB</span>
+      <span class="meta-pill">Android 7.0+</span>
+      <span class="meta-pill">100% Free • No Ads</span>
+    </div>
+
+    <div class="cta-row">
+      <a id="downloadBtn" class="btn-download" href="#" onclick="handleDownload(event)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        <span>Download APK (Free)</span>
+      </a>
+      <button type="button" class="btn-share" onclick="shareWebsite()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+        </svg>
+        <span>Share App</span>
+      </button>
+    </div>
+
+    <div class="safe-note">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        <polyline points="9 12 11 14 15 10"/>
+      </svg>
+      <span>Safe Official APK • Direct GitHub Download • Built-in Auto Updates</span>
+    </div>
+  </section>
+
+  <!-- App Features -->
+  <section class="glass-card">
+    <div class="sec-head">
+      <h2 class="sec-title">App Features</h2>
+      <span class="sec-ur">اہم خصوصیات</span>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-item">
+        <div class="feat-ico">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        </div>
+        <div>
+          <h3>15-Line Indo-Pak Quran</h3>
+          <p>Kolkata/Hifz style crisp Arabic script, Para &amp; Surah index, Qari tilawat aur word highlight.</p>
+        </div>
+      </div>
+
+      <div class="feat-item">
+        <div class="feat-ico">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8l6 6"/><path d="M4 14l6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="M22 22l-5-10-5 10"/><path d="M14 18h6"/></svg>
+        </div>
+        <div>
+          <h3>Tarjuma &amp; Tafseer</h3>
+          <p>Urdu, Hindi, English aur Bangla mein asaan tarjuma aur tafseer, audio playback ke saath.</p>
+        </div>
+      </div>
+
+      <div class="feat-item">
+        <div class="feat-ico">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div>
+          <h3>Namaz Timings &amp; Azan</h3>
+          <p>Auto GPS se aapke shehar ke exact Hanafi Namaz timings, active timer, Sehri/Iftar aur alarms.</p>
+        </div>
+      </div>
+
+      <div class="feat-item">
+        <div class="feat-ico">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+        </div>
+        <div>
+          <h3>Qibla &amp; Hijri Calendar</h3>
+          <p>Live Qibla direction compass aur chaand ke hisaab se adjust hone wala Hijri Calendar.</p>
+        </div>
+      </div>
+
+      <div class="feat-item">
+        <div class="feat-ico">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.8 5.5 21l2-7.5L2 9h7z"/></svg>
+        </div>
+        <div>
+          <h3>Hadees &amp; Masnoon Duain</h3>
+          <p>Rozmarra ki Masnoon Duain aur Ahadees-e-Nabawiya ﷺ alag-alag zubaanon mein.</p>
+        </div>
+      </div>
+
+      <div class="feat-item">
+        <div class="feat-ico">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg>
+        </div>
+        <div>
+          <h3>Digital Tasbih &amp; AI Ustad</h3>
+          <p>Auto 33-33-33 Tasbih counter (vibe &amp; sound) aur Islamic sawalon ke liye Al-Ustad AI.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How to Install Guide -->
+  <section class="glass-card">
+    <div class="sec-head">
+      <h2 class="sec-title">Install Kaise Karein?</h2>
+      <span class="sec-ur">انسٹال کرنے کا طریقہ</span>
+    </div>
+    <div class="steps">
+      <div class="step-row">
+        <div class="step-num">1</div>
+        <div>
+          <strong>APK Download Karein</strong>
+          <span>Upar diye gaye blue <b>Download APK</b> button par tap karein. File aapke phone ke Downloads folder mein save ho jaayegi.</span>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">2</div>
+        <div>
+          <strong>Unknown Apps Allow Karein</strong>
+          <span>Downloaded file par click karein. Agar phone <b>"Install unknown apps"</b> maange to Settings mein jaakar <b>Allow from this source</b> ON kar dein.</span>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">3</div>
+        <div>
+          <strong>Install &amp; Open</strong>
+          <span>Ab <b>Install</b> par tap karein. Kuch hi seconds mein <b>MS Quran-Life</b> aapke phone mein ready ho jaayega!</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-links">
+      <button type="button" onclick="openPrivacy()">Privacy Policy</button>
+      <button type="button" onclick="shareWebsite()">Share with Friends</button>
+    </div>
+    <div>© <span id="yr">2026</span> MS Quran-Life • Made with ❤️ for the Ummah</div>
+  </footer>
+</main>
+
+<!-- Privacy Policy Modal -->
+<div class="modal-bg" id="privacyModal" onclick="if(event.target===this) closePrivacy()">
+  <div class="modal-box">
+    <div class="modal-head">
+      <strong>Privacy Policy — MS Quran-Life</strong>
+      <button class="modal-close" onclick="closePrivacy()">✕</button>
+    </div>
+    <div class="modal-body">
+      <p><strong>1. Location (GPS):</strong> Aapki location sirf aapke shehar ke exact Namaz timings aur Qibla direction calculate karne ke liye phone ke andar use hoti hai. Hum aapki personal location kisi third-party ko nahi bechte.</p>
+      <p><strong>2. Microphone &amp; Audio:</strong> Microphone permission sirf tab use hoti hai jab aap AI Ustad mein voice input ya live voice mode khud start karte hain.</p>
+      <p><strong>3. Local Storage:</strong> Aapki Tasbih ginti, Namaz alarm settings, bookmarks aur theme preference sirf aapke apne phone mein save rehti hain.</p>
+      <p><strong>4. Updates:</strong> App ke naye versions sirf official MS Quran-Life download page aur GitHub Releases se diye jaate hain.</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // ==============================================================
+  // AUTO-CONNECTED TO YOUR EXISTING IN-APP UPDATE REPO (mihadsk12/ms-quran-life)
+  // ==============================================================
+  const APP_CONFIG = {
+    versionJsonUrl: "https://raw.githubusercontent.com/mihadsk12/ms-quran-life/main/version.json",
+    latestReleaseApi: "https://api.github.com/repos/mihadsk12/ms-quran-life/releases/latest",
+    releasesPageUrl: "https://github.com/mihadsk12/ms-quran-life/releases/latest",
+    fallbackApkUrl: "",   // Optional: Agar manual APK link dena ho to yahan paste kar sakte hain
+    version: "v1.0.6",
+    size: "Android APK"
+  };
+
+  let activeApkUrl = APP_CONFIG.fallbackApkUrl || "";
+  const dlBtn = document.getElementById("downloadBtn");
+
+  function applyAppInfo(ver, size, url) {
+    if (ver) {
+      const vStr = String(ver).startsWith("v") ? String(ver) : ("v" + ver);
+      document.getElementById("verBadge").textContent = "Official Android App • " + vStr;
+      document.getElementById("pillVer").textContent = "Version: " + vStr;
+    }
+    if (size) {
+      document.getElementById("pillSize").textContent = "Size: " + size;
+    }
+    if (url) {
+      activeApkUrl = url;
+      dlBtn.href = url;
+      dlBtn.setAttribute("download", "MS-Quran-Life.apk");
+    }
+  }
+
+  applyAppInfo(APP_CONFIG.version, APP_CONFIG.size, activeApkUrl);
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  // Auto-sync latest version & APK link from your ms-quran-life repo
+  (function syncFromUpdateRepo() {
+    fetch(APP_CONFIG.versionJsonUrl + "?t=" + Date.now())
+      .then(function(r) { return r.ok ? r.json() : null; })
+      .then(function(data) {
+        if (data) {
+          const url = data.apkUrl || data.downloadUrl || "";
+          applyAppInfo(data.latestVersion || APP_CONFIG.version, data.apkSize || "", url);
+        }
+        return fetch(APP_CONFIG.latestReleaseApi);
+      })
+      .then(function(r) { return (r && r.ok) ? r.json() : null; })
+      .then(function(rel) {
+        if (!rel) return;
+        const assets = Array.isArray(rel.assets) ? rel.assets : [];
+        const apkAsset = assets.find(function(a) { return a.name && a.name.toLowerCase().endsWith(".apk"); });
+        if (apkAsset) {
+          const mb = apkAsset.size ? ((apkAsset.size / (1024 * 1024)).toFixed(1) + " MB") : "";
+          applyAppInfo(rel.tag_name || "", mb, activeApkUrl || apkAsset.browser_download_url);
+        }
+      })
+      .catch(function() {});
+  })();
+
+  function handleDownload(e) {
+    if (activeApkUrl) {
+      showToast("MS Quran-Life APK download shuru ho raha hai...");
+      return;
+    }
+    e.preventDefault();
+    showToast("GitHub Releases page khul raha hai...");
+    window.location.href = APP_CONFIG.releasesPageUrl;
+  }
+
+  function toggleTheme() {
+    const isNight = document.body.classList.toggle("night");
+    localStorage.setItem("ms_site_theme", isNight ? "night" : "day");
+    document.getElementById("themeBtn").textContent = isNight ? "☀️ Day" : "🌙 Night";
+  }
+  if (localStorage.getItem("ms_site_theme") === "night") {
+    document.body.classList.add("night");
+    document.getElementById("themeBtn").textContent = "☀️ Day";
+  }
+
+  function shareWebsite() {
+    const shareData = {
+      title: "MS Quran-Life | إِقْرَأْ",
+      text: "MS Quran-Life Islamic App download karein — 15-Line Quran, Tarjuma, Hadees, Duain, Namaz Timings, Qibla & Tasbih (100% Free):",
+      url: window.location.href
+    };
+    if (navigator.share) {
+      navigator.share(shareData).catch(function() {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(shareData.text + " " + shareData.url)
+        .then(function() { showToast("Website link copy ho gaya!"); })
+        .catch(function() { showToast("Link share karne ke liye URL copy karein."); });
+    } else {
+      showToast("Link share karne ke liye browser ka URL copy karein.");
+    }
+  }
+
+  function openPrivacy() { document.getElementById("privacyModal").classList.add("show"); }
+  function closePrivacy() { document.getElementById("privacyModal").classList.remove("show"); }
+
+  let _toastT = null;
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(_toastT);
+    _toastT = setTimeout(function() { el.classList.remove("show"); }, 3000);
+  }
+</script>
+</body>
+</html>
